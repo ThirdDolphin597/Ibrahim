@@ -1,5 +1,15 @@
 const blogPosts = [
     {
+        id: 18,
+        category: "Project",
+        date: "Dec 4, 2026",
+        dateSort: new Date("2026-12-04"),
+        title: "Working on the Compact Carabiner",
+        description: "Continuing work on the compact, carbide-tipped utility carabiner and refining the part for manufacturing.",
+        image: "images/blog/post18-carabiner-1203.jpg",
+        contentFile: "blog/post-18.html"
+    },
+    {
         id: 17,
         category: "Project",
         date: "Nov 20, 2026",
