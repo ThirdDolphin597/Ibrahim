@@ -1,0 +1,80 @@
+<p>I wanted a custom carabiner small enough to carry every day, with a carbide tip I could use to scribe a line on a
+    surface without damaging the actual carabiner.
+    Instead of adding a separate spring, I wanted the metal itself to flex when I opened the carabiner and return to
+    shape when I let go. My design revolves heavily around relief cuts that allow the metal to flex.</p>
+
+<div class="blog-post-img-container carabiner-cad-pair">
+    <img src="/static/images/blog/carabiner-cad-front.webp"
+        alt="Front CAD view showing the carbide insert at the top corner and two screw holes along the frame"
+        decoding="async">
+    <img src="/static/images/blog/carabiner-cad-angled.webp"
+        alt="Angled CAD view showing the thickness of the carabiner frame and the slits along the opening"
+        decoding="async">
+</div>
+<p class="blog-post-caption"><em>CAD models</em></p>
+
+<section>
+    <h2>Prototyping</h2>
+
+
+
+    <p>I prototyped the carabiner out of acrylic on a laser cutter. I was unable to test the flex, as the brittle nature
+        of plastic caused it to snap off when bent. I was, however, able to check the overall shape and make sure the
+        carbide fit in perfectly.</p>
+
+    <img src="/static/images/blog/carabiner-prototype-parts-and-hardware.webp"
+        alt="Carabiner prototype and metal cutting tool laid out on a workbench"
+        class="blog-post-img blog-post-img--contained" loading="lazy" decoding="async">
+    <p class="blog-post-caption"><em>Carabiner prototype parts and hardware.</em></p>
+
+    <img src="/static/images/blog/carabiner-prototype-profile.webp"
+        alt="Side view of the prototype with a curved arm beneath the body and a carbide insert on top"
+        class="blog-post-img blog-post-img--contained" loading="lazy" decoding="async">
+    <p class="blog-post-caption"><em>The prototype viewed from the side in CAD.</em></p>
+
+    <p>Originally, my design involved a part cut on the waterjet to act as a clip. This part would attach to the carabiner
+        with two screws and also serve the important purpose of holding the carbide bit.</p>
+    <p>However after consulting with my metal fabrication teacher, he advised me to use a single strip of metal that
+        would be bent to form the clip, and have holes to hold everything.</p>
+    <img src="/static/images/blog/carabiner-hardware-in-vise.webp" alt="Carabiner hardware positioned in a vise"
+        class="blog-post-img blog-post-img--contained" loading="lazy" decoding="async">
+    <p class="blog-post-caption"><em>Side view.</em></p>
+
+    <p>Using the clear acrylic prototypes, I threaded the screw holes and assembled everything together. Once I was
+        confident that everything was ready to be cut, I switched to manufacturing the part out of metal.</p>
+
+    <div class="blog-post-img-container blog-post-img-container--rings align-items-start">
+        <img src="/static/images/blog/carabiner-acrylic-prototype-front.webp"
+            alt="Clear acrylic carabiner prototype viewed from the front" loading="lazy" decoding="async">
+        <img src="/static/images/blog/carabiner-acrylic-prototype-side.webp"
+            alt="Clear acrylic carabiner prototype viewed from the side" loading="lazy" decoding="async">
+    </div>
+    <p class="blog-post-caption"><em>Front and back views of the clear acrylic prototype.</em></p>
+
+</section>
+<section>
+    <h2>The waterjet (and a million problems)</h2>
+
+    <p>The waterjet has always been fairly simple to work with, but this time it was pretty stubborn. The waterjet is
+        only supposed to have one cutting operation, and only use 2 colors to show its operations. I however was able to
+        unlock 5 colors and multiple cutting operations!
+
+        I spent a couple hours troubleshooting the problems. I suspected that the waterjet didn't like the fact that I
+        was cutting slits, and it wanted a normal polygon. The screw holes wouldn't cooperate either. I suspected the
+        kerf (the width of the cut) was wide enough that neighboring cuts overlapped at the screw holes.
+        I tried drawing each slit as a single line instead, but the software expected
+        a closed outline.</p>
+
+    <p>Rather than cut every feature at once, I removed the slits and screw holes from the program and cut just the
+        outer profile. Then I went back and cut the screw holes separately.</p>
+
+    <img src="/static/images/blog/carabiner-metal-prototype-in-vise.webp" alt="Metal carabiner shape held in a vise during testing"
+        class="blog-post-img blog-post-img--contained" loading="lazy" decoding="async">
+    <p class="blog-post-caption"><em>Drilling holes in the carabiner.</em></p>
+</section>
+
+<section>
+    <h2>Assembly and Finishing Plans</h2>
+    <p>I still need to find a way to cut the slits, I'm considering using a jeweler's saw or something similar. After
+        that, I plan to sandblast and finish the part, and make the bottle opener.</p>
+</section>

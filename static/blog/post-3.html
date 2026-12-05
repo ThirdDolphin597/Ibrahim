@@ -68,7 +68,7 @@ void loop() {
 
 <h4>NeoPixel Initialization</h4>
 <pre style="overflow-x: auto; max-width: 100%;"><code>Adafruit_NeoPixel pixels = Adafruit_NeoPixel(NUMPIXELS, NEO_PIN, NEO_GRB + NEO_KHZ800);</code></pre>
-<p>This line creates the NeoPixel object that I'll use to control the LED strip. It specifies the number of pixels, which pin controls them, and the color format (<code>NEO_GRB</code>) along with the communication speed (<code>NEO_KHZ800</code> = 800 KHz).</p>
+<p>This line creates the NeoPixel object that I'll use to control the LED strip. It specifies the number of pixels, which pin controls them, and the color format (<code>NEO_GRB</code>) along with the communication speed (<code>NEO_KHZ800</code> = 800 kHz).</p>
 
 <h4>Setup Function</h4>
 <pre style="overflow-x: auto; max-width: 100%;"><code>void setup() {
@@ -125,7 +125,7 @@ void loop() {
 <p>The main loop continuously reads the button state. When the button is pressed, it creates a dramatic startup sequence: first turning all LEDs off, then flashing them orange, and finally cascading through the gradient colors with a 100ms delay between each LED. When the button is not pressed, it immediately displays the gradient pattern. The <code>pixels.show()</code> call at the end sends the color data to the LED strip, making the changes visible.</p>
 
 <h2>Hall Effect Sensor Integration</h2>
-<p>For the next iteration of this project, I'll be replacing the button with a hall effect sensor. This sensor will detect the presence of a magnetic field, allowing for a contactless activation method. The design will still include a physical switch that controls power to the NeoPixel strip, providing a manual way to turn the entire system on or off.</p>
+<p>For the next iteration of this project, I'll be replacing the button with a Hall effect sensor. This sensor will detect the presence of a magnetic field, allowing for a contactless activation method. The design will still include a physical switch that controls power to the NeoPixel strip, providing a manual way to turn the entire system on or off.</p>
 
 <h2>Next Steps</h2>
-<p>Next week, I'm planning to integrate a hall effect sensor into the project. Before manufacturing the final board, I'll test everything on a breadboard to ensure all components work together properly. Once I've verified the design and confirmed there are no issues, I'll proceed with manufacturing the PCB. This approach should help me avoid the troubleshooting headaches I encountered this week!</p>
+<p>Next week, I'm planning to integrate a Hall effect sensor into the project. Before manufacturing the final board, I'll test everything on a breadboard to ensure all components work together properly. Once I've verified the design and confirmed there are no issues, I'll proceed with manufacturing the PCB. This approach should help me avoid the troubleshooting headaches I encountered this week!</p>

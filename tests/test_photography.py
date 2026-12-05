@@ -118,7 +118,7 @@ class PhotographyTests(unittest.TestCase):
         self.assertEqual([link['href'] for link in page.links if link.get('class', '').startswith('photo-album')],
                          ['/photography/november'])
         self.assertEqual(len(page.images), 1)
-        self.assertEqual(page.images[0]['src'], '/static/images/photography/november-previews/IMG_9419.webp')
+        self.assertEqual(page.images[0]['src'], '/static/images/photography/november-previews/IMG_9615.webp')
         response = self.client.get('/photography/november')
         self.assertEqual(response.status_code, 200)
         page = LinkParser(response.get_data(as_text=True))

@@ -7,43 +7,43 @@
 <p>The year kicked off with the LED lightbox project—a mandatory sophomore robotics assignment that taught me more about PCB design and manufacturing than I could have imagined.</p>
 
 <h3>From Breadboard to Final PCB</h3>
-<p>I started with a breadboard prototype, testing an ATMEGA32 microcontroller controlling an LED light strip via USB-C power. This rapid prototyping phase was crucial for identifying design flaws early.</p>
+<p>I started with a breadboard prototype, testing an ATmega32 microcontroller controlling an LED light strip via USB-C power. This rapid prototyping phase was crucial for identifying design flaws early.</p>
 
-<img src="/static/images/blog/breadbord.webp" alt="Breadboard prototype" class="blog-post-img">
+<img src="/static/images/blog/lightbox-breadboard-prototype.webp" alt="Breadboard prototype" class="blog-post-img">
 <p class="blog-post-caption"><em>Initial breadboard prototype for circuit testing</em></p>
 
-<p>Next came the PCB design phase in Fusion 360. I had to model the ATMEGA32 from scratch, along with custom schematics for the USB-C power board and LED light strip. After careful trace routing and manufacturing through CNC milling, I had a professional PCB ready for soldering.</p>
+<p>Next came the PCB design phase in Fusion 360. I had to model the ATmega32 from scratch, along with custom schematics for the USB-C power board and LED light strip. After careful trace routing and manufacturing through CNC milling, I had a professional PCB ready for soldering.</p>
 
 <div class="blog-post-img-container">
-    <img src="/static/images/blog/path.webp" alt="PCB traces and routing">
-    <img src="/static/images/blog/trace.webp" alt="PCB traces close-up">
+    <img src="/static/images/blog/lightbox-pcb-routing-path.webp" alt="PCB traces and routing">
+    <img src="/static/images/blog/lightbox-copper-trace-detail.webp" alt="PCB traces close-up">
 </div>
 <p class="blog-post-caption"><em>Precision trace routing for the custom PCB</em></p>
 
 <h3>Troubleshooting and Iteration</h3>
 <p>Like any real engineering project, I ran into issues. After soldering all components, the LED wouldn't light up initially. Through systematic troubleshooting with a multimeter, I discovered the light strip connector needed to be bent in a specific way to make contact. Eventually, I redesigned the PCB with software-controlled switching using digital I/O pins, which gave me much better control over the LED behavior.</p>
 
-<img src="/static/images/blog/fullboard.jpg" alt="Full board" class="blog-post-img">
+<img src="/static/images/blog/lightbox-tested-circuit-board.webp" alt="Full board" class="blog-post-img">
 <p class="blog-post-caption"><em>The completed and tested PCB</em></p>
 
 <h3>Hall Effect Sensor Integration</h3>
-<p>To take the project further, I integrated a contactless hall effect sensor for activation. This replaced the mechanical switch with a magnetic trigger, allowing me to control the lightbox with a magnet placed near the housing.</p>
+<p>To take the project further, I integrated a contactless Hall effect sensor for activation. This replaced the mechanical switch with a magnetic trigger, allowing me to control the lightbox with a magnet placed near the housing.</p>
 
 <h3>3D Modeling and Manufacturing</h3>
 <p>The physical enclosure was where the project really came to life. I designed a box with a sliding tray system that holds all electronics magnetically. The tray contains the PCB, USB-C port, and toggle switch—all accessible by simply pulling it out.</p>
 
-<img src="/static/images/blog/newpcb.png" alt="Updated PCB model" class="blog-post-img">
-<p class="blog-post-caption"><em>Updated CAD model with hall effect sensor</em></p>
+<img src="/static/images/blog/lightbox-hall-sensor-board-cad.webp" alt="Updated PCB model" class="blog-post-img">
+<p class="blog-post-caption"><em>Updated CAD model with Hall effect sensor</em></p>
 
-<img src="/static/images/blog/box1.png" alt="Enclosure design" class="blog-post-img">
+<img src="/static/images/blog/lightbox-rounded-base-cad.webp" alt="Enclosure design" class="blog-post-img">
 <p class="blog-post-caption"><em>Rounded base design with magnetic closure</em></p>
 
 <h3>Final Assembly and Laser Engraving</h3>
 <p>I 3D printed the enclosure and tray, milled and soldered the final PCB, and laser-cut the acrylic diffuser panel. The final lightbox features the Microsoft Edge logo laser-engraved on acrylic—a humorous touch to the otherwise professional project.</p>
 
 <div class="blog-post-img-container">
-    <img src="/static/images/blog/trayassembly.jpg" alt="Tray assembly with PCB">
-    <img src="/static/images/blog/finalboard1.jpg" alt="Final soldered PCB">
+    <img src="/static/images/blog/lightbox-assembled-electronics-tray.webp" alt="Tray assembly with PCB">
+    <img src="/static/images/blog/lightbox-final-board-assembly.webp" alt="Final soldered PCB">
 </div>
 <p class="blog-post-caption"><em>Final assembly and soldered PCB ready for installation</em></p>
 
@@ -57,12 +57,12 @@
 
 <p>While wrapping up the lightbox, I started working on a camera cage project. This was a quick pivot into mechanical design for video production equipment. Using CAD modeling and 3D printing, I designed a protective cage structure that could hold and stabilize a camera during shoots.</p>
 
-<img src="/static/images/blog/cameracage.png" alt="Camera cage design" class="blog-post-img">
+<img src="/static/images/blog/camera-cage-frame-cad.webp" alt="Camera cage design" class="blog-post-img">
 <p class="blog-post-caption"><em>Camera cage 3D model</em></p>
 
 <p>The cage featured mounting points for accessories and integrated handles for easy positioning and movement during filming sessions.</p>
 
-<img src="/static/images/blog/camerahandle1.png" alt="Camera cage handle design" class="blog-post-img">
+<img src="/static/images/blog/camera-cage-handle-cad.webp" alt="Camera cage handle design" class="blog-post-img">
 <p class="blog-post-caption"><em>Handle design for ergonomic grip</em></p>
 
 <h2>The Sumo Bot Project: April - June</h2>
@@ -75,7 +75,7 @@
 <h3>Chassis Design and Materials</h3>
 <p>I designed a symmetrical chassis that prioritizes low center of gravity and maximum surface contact. The body is 3D printed for precision and durability, engineered to protect all electronics inside. Strategic steel placement at the bottom of the chassis provides additional weight, creating the lowest possible center of gravity for stable pushing during matches.</p>
 
-<img src="/static/images/blog/metalplate.jpg" alt="Steel weight for sumo bot chassis" class="blog-post-img">
+<img src="/static/images/blog/sumo-bot-steel-chassis-weight.webp" alt="Steel weight for sumo bot chassis" class="blog-post-img">
 <p class="blog-post-caption"><em>Steel weight positioned at the bottom to lower the robot's center of gravity</em></p>
 
 <h3>Drivetrain and Traction</h3>
@@ -87,16 +87,16 @@
 
 <p>I spent considerable time on the prototype build, 3D printing the motor mount tray and refining the wheel design to validate the mechanical fit. Once I confirmed everything fit properly, I moved on to integrating the electronics.</p>
 
-<img src="/static/images/blog/wheels.jpg" alt="Stack of failed and successful wheel prototypes" class="blog-post-img">
+<img src="/static/images/blog/sumo-bot-wheel-prototypes.webp" alt="Stack of failed and successful wheel prototypes" class="blog-post-img">
 <p class="blog-post-caption"><em>Multiple wheel iterations showing the evolution of the design. The stack includes many failed prototypes—these pictured are just a fraction of the total attempts.</em></p>
 
-<img src="/static/images/blog/sumobotproto.jpg" alt="Sumo bot prototype assembly" class="blog-post-img">
+<img src="/static/images/blog/sumo-bot-chassis-prototype.webp" alt="Sumo bot prototype assembly" class="blog-post-img">
 <p class="blog-post-caption"><em>Prototype tray with motors and bearing mounts assembled</em></p>
 
 <h3>Motor Control and Code</h3>
 <p>My partner and I developed the control firmware for bidirectional motor control. Using light sensors to detect the white ring boundary, the robot autonomously navigates and responds to edge detection. The robot has four IR sensors positioned at each corner—front-left, front-right, back-left, and back-right—to detect the white boundary and keep the robot inside the ring.</p>
 
-<img src="/static/images/blog/lightsensor.jpg" alt="IR light sensor for boundary detection" class="blog-post-img">
+<img src="/static/images/blog/sumo-bot-infrared-edge-sensor.webp" alt="IR light sensor for boundary detection" class="blog-post-img">
 <p class="blog-post-caption"><em>IR light sensors detect the white ring boundary to keep the robot in play</em></p>
 
 <p>Here's the complete working code:</p>

@@ -1,4 +1,4 @@
-<p>This week was cut short due to a snow storm that gave us 20 inches of snow. I spent all of my shop time working on integrating my hall effect sensor into the LED lightbox project.</p>
+<p>This week was cut short due to a snowstorm that gave us 20 inches of snow. I spent all of my shop time working on integrating my Hall effect sensor into the LED lightbox project.</p>
 
 <pre style="overflow-x: auto; max-width: 100%;"><code>#include &lt;Adafruit_NeoPixel.h&gt;
 #include &lt;avr/power.h&gt;
@@ -75,7 +75,7 @@ void loop() {
 int analogPin = A0;
 #define NUMPIXELS 8
 #define PRESSED LOW</code></pre>
-<p>The biggest change from the last version is ditching the button entirely. Instead of <code>#define BUTTON_PIN 12</code>, I'm now using <code>int analogPin = A0;</code> to hook up the hall effect sensor. Since the sensor outputs an analog voltage that changes based on magnetic field strength, I need to read from an analog pin instead of just getting a simple HIGH/LOW from a digital pin.</p>
+<p>The biggest change from the last version is ditching the button entirely. Instead of <code>#define BUTTON_PIN 12</code>, I'm now using <code>int analogPin = A0;</code> to hook up the Hall effect sensor. Since the sensor outputs an analog voltage that changes based on magnetic field strength, I need to read from an analog pin instead of just getting a simple HIGH/LOW from a digital pin.</p>
 
 <h4>Adding Serial Communication</h4>
 <pre style="overflow-x: auto; max-width: 100%;"><code>void setup() {
@@ -118,4 +118,4 @@ Serial.println(buttonState);</code></pre>
 <p>Basically, Windows wouldn't let the Arduino IDE access COM3. I'm not sure if something else is holding onto that port or if there's a driver issue, but it was blocking me from uploading. Since I need to see the actual sensor readings to calibrate the threshold, I had to get creative. My solution was to email the code to a friend with a working Arduino setup and have them upload it for me from their device. It's not ideal—it's slow and makes iteration harder—but it's the only way I could get the sensor data I need right now.</p>
 
 <h2>Next Steps</h2>
-<p>Once I get the calibration data, I'll fine-tune the threshold to make sure the hall effect sensor triggers reliably. After that, I'll finalize the PCB design with the hall effect sensor and mill the board.</p>
+<p>Once I get the calibration data, I'll fine-tune the threshold to make sure the Hall effect sensor triggers reliably. After that, I'll finalize the PCB design with the Hall effect sensor and mill the board.</p>

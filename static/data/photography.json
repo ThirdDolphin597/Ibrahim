@@ -5,6 +5,7 @@
   "albums": {
     "november": {
       "title": "November",
+      "cover_index": 22,
       "section": "boston",
       "preview_base": "/static/images/photography/november-previews/",
       "source": "photography-sources.json"

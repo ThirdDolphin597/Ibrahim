@@ -99,7 +99,12 @@
             const postId = parseInt(urlParams.get('id'));
 
             // Find the post
-            const post = blogPosts.find(p => p.id === postId);
+            const slug = urlParams.get('project');
+            if (slug === 'fusion-assistant') {
+                window.location.replace('/blog-post?project=rear-shock-stand');
+                return;
+            }
+            const post = slug === null ? blogPosts.find(p => p.id === postId) : blogProjects.find(p => p.slug === slug);
 
             if (!post) {
                 document.getElementById('post-content').innerHTML = '<p class="text-danger">Blog post not found.</p>';
@@ -117,16 +122,16 @@
             // Load content from HTML file
             if (post.contentFile) {
                 fetch(`/static/${post.contentFile}`)
-                    .then(response => response.text())
+                    .then(response => {
+                        if (!response.ok) throw new Error(`Article request failed: ${response.status}`);
+                        return response.text();
+                    })
                     .then(html => {
                         document.getElementById('post-content').innerHTML = html;
                     })
                     .catch(error => {
                         console.error('Error loading blog post content:', error);
-                        document.getElementById('post-content').innerHTML = `
-                            <p>${post.description}</p>
-                            <p><em>Error loading blog post content.</em></p>
-                        `;
+                        document.getElementById('post-content').textContent = 'Error loading blog post content.';
                     });
             } else {
                 document.getElementById('post-content').innerHTML = `

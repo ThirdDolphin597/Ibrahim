@@ -308,7 +308,7 @@ body[data-theme="dark"] .theme-toggle-dot {
     width: 100%;
     height: 100vh;
     min-height: 600px;
-    background-image: url('../images/windows.webp');
+    background-image: url('../images/home-cover-9520.webp');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -480,13 +480,26 @@ body[data-theme="dark"] .theme-toggle-dot {
 
 /* Experience Section */
 .experience-section {
-    min-height: 100vh;
+    --wireframe-height: min(760px, calc(100svh - var(--viewer-top, 0px) - 16px));
+    --vertical-room: clamp(0px, (100svh - var(--viewer-top, 0px) - var(--wireframe-height)) / 2, 56px);
     padding: 72px var(--spacing-md);
     background: var(--bg-color);
     color: var(--text-primary);
-    display: flex;
-    align-items: center;
     transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .experience-section:has(.is-ready)::after {
+        content: '';
+        display: block;
+        height: 25svh;
+    }
+
+    .experience-section:has(.is-ready) .experience-container {
+        position: sticky;
+        top: calc(var(--viewer-top) + var(--vertical-room));
+        min-height: calc(100svh - var(--viewer-top) - var(--vertical-room));
+    }
 }
 
 .experience-container {
@@ -500,13 +513,11 @@ body[data-theme="dark"] .theme-toggle-dot {
     grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.45fr);
     gap: clamp(40px, 7vw, 100px);
     align-items: center;
-    min-height: 800px;
 }
 
 .wireframe-viewer {
     position: relative;
-    min-height: 760px;
-    margin-left: min(-5vw, -36px);
+    height: var(--wireframe-height);
     overflow: visible;
     background: transparent;
     isolation: isolate;
@@ -516,9 +527,11 @@ body[data-theme="dark"] .theme-toggle-dot {
 
 #sunkWireframeCanvas {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    --side-room: min(6vw, var(--spacing-md));
+    left: calc(-1 * var(--side-room));
+    top: calc(-1 * var(--vertical-room));
+    width: calc(100% + 2 * var(--side-room));
+    height: calc(100% + 2 * var(--vertical-room));
     z-index: 1;
     display: block;
     color: var(--text-primary);
@@ -530,6 +543,8 @@ body[data-theme="dark"] .theme-toggle-dot {
 .wireframe-viewer.is-ready #sunkWireframeCanvas {
     opacity: 1;
 }
+.wireframe-viewer.is-ready { cursor: grab; }
+.wireframe-viewer.is-dragging { cursor: grabbing; }
 
 .wireframe-viewer.is-ready .wireframe-status {
     display: none;
@@ -731,7 +746,7 @@ body[data-theme="dark"] .theme-toggle-dot {
     height: 245px;
     background-image:
         linear-gradient(90deg, rgba(20, 20, 20, 0.08), rgba(20, 20, 20, 0)),
-        url('/static/images/about-banner-hike.jpg');
+        url('/static/images/about-banner-hike.webp');
     background-position: center 74%;
     background-size: cover;
     background-repeat: no-repeat;
@@ -875,12 +890,12 @@ body[data-theme="dark"] .theme-toggle-dot {
 }
 
 /* Rotate PCB image 270 degrees */
-img[src*="pcb.jpg"] {
+img[src$="/components-pcb.webp"], img[src$="/finalpcb.webp"] {
     transform: rotate(270deg);
 }
 
-/* Rotate light image 90 degrees */
-img[src*="light.jpg"] {
+/* Rotate the lightbox connector test photo only. */
+img[src$="/lightbox-led-connector-test.webp"] {
     transform: rotate(90deg);
     transform-origin: center;
     max-width: 60% !important;
@@ -1239,10 +1254,7 @@ img[src*="light.jpg"] {
         gap: 36px;
     }
 
-    .wireframe-viewer {
-        min-height: 520px;
-        margin-left: 0;
-    }
+    .experience-section { --wireframe-height: min(55svh, calc(100svh - var(--viewer-top, 0px) - 16px)); }
 
     .experience-copy {
         padding-right: 0;
@@ -1275,14 +1287,19 @@ img[src*="light.jpg"] {
 
     
     .nav-container {
-        grid-template-columns: 1fr;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        padding-inline: 16px;
         gap: var(--spacing-sm);
-        text-align: center;
     }
-    
-    .nav-brand,
-    .nav-center,
-    .nav-right {
+    .nav-brand { grid-column: 2; grid-row: 1; }
+    .brand-link { font-size: 18px; }
+    .nav-right { grid-column: 3; grid-row: 1; }
+    .theme-toggle-container { margin-left: 0; }
+    .nav-center {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin-left: 0;
         justify-self: center;
     }
     
@@ -1612,9 +1629,26 @@ body[data-theme="dark"] .blog-post-caption {
     justify-content: center;
 }
 
+.bolt-photo-pair img,
+.blog-post-img.bolt-final-photo {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.blog-post-img.bolt-final-photo {
+    object-position: center 53%;
+}
+
 .blog-post-img-container img {
     max-width: 40%;
     height: auto;
+}
+
+.bolt-photo-pair img {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    object-position: center 45%;
 }
 
 .blog-post-img-container--rings {
@@ -1626,6 +1660,19 @@ body[data-theme="dark"] .blog-post-caption {
 .blog-post-img-container--rings img {
     width: calc(50% - 5px);
     max-width: none;
+    border-radius: 8px;
+}
+
+.carabiner-cad-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.30fr);
+}
+
+.carabiner-cad-pair img {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-fit: contain;
     border-radius: 8px;
 }
 

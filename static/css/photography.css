@@ -1,7 +1,7 @@
 .photography-page:not([data-theme="dark"]) { --bg-color: #faf9f6; }
 .photo-main { padding: 24px 0 100px; }
 .photo-shell { width: 88%; max-width: 1400px; margin: 0 auto; }
-.photo-hero { padding: 40px 0 48px; margin-bottom: 48px; border-bottom: 1px solid var(--border-color); text-align: left; }
+.photo-hero { padding: 40px 0 48px; margin-bottom: 48px; border-bottom: 1px solid var(--border-color); text-align: center; }
 .photo-hero h1, .photo-section-title, .photo-album h3 {
     font-family: var(--font-family);
     font-weight: 400;
@@ -9,7 +9,7 @@
 }
 .photo-hero h1 { font-size: clamp(52px, 6vw, 88px); margin: 0; }
 .photo-back-row { display: flex; justify-content: flex-start; }
-.photo-hero--album { padding-top: 40px; }
+.photo-hero--album { padding-top: 40px; text-align: left; }
 .photo-section-label { display: block; margin-bottom: 20px; color: var(--text-secondary); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; }
 .photo-back { display: inline-flex; align-items: center; gap: 10px; padding: 10px 24px; border: 1px solid var(--text-secondary); border-radius: 50px; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-primary); transition: background-color 0.3s, color 0.3s; }
 .photo-back:hover { color: var(--bg-color); background: var(--text-primary); }
@@ -31,6 +31,7 @@
 .photo-skip { position: fixed; top: 8px; left: 16px; z-index: 1100; padding: 10px 20px; background: var(--bg-color); transform: translateY(-150%); }
 .photo-skip:focus { transform: translateY(0); }
 #photo-error { color: var(--text-secondary); line-height: 1.8; }
+.photography-page .pswp__img--placeholder { background: transparent; }
 .photography-page .pswp__button--download {
     opacity: 1;
 }
@@ -52,11 +53,6 @@
 }
 
 @media (max-width: 768px) {
-    .photography-page .nav-container { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-inline: 16px; text-align: left; }
-    .photography-page .nav-brand { grid-column: 1; grid-row: 1; justify-self: start; }
-    .photography-page .brand-link { font-size: 18px; }
-    .photography-page .nav-right { grid-column: 2; grid-row: 1; justify-self: end; }
-    .photography-page .nav-center { grid-column: 1 / -1; grid-row: 2; justify-self: center; margin-left: 0; }
     .photo-main { padding-top: 10px; }
     .photo-hero { padding: 40px 0 48px; margin-bottom: 40px; }
     .photo-section-title { font-size: 26px; gap: 16px; margin-bottom: 24px; }

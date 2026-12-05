@@ -45,7 +45,8 @@ Combine its `base_url` with each filename to obtain the original image URL.
 This source inventory contains no credentials. An album's `source` field
 can reference this file to populate its photographs in the supplied order.
 The November album under Boston uses all 54 supplied filenames, with
-IMG_9419 as its cover. Its `preview_base` points to local WebP previews (800px
+IMG_9615 as its cover. The homepage uses a separate WebP of IMG_9520.
+The album's `preview_base` points to local WebP previews (800px
 maximum long edge, quality 78, no embedded metadata). When adding a source
 photo, export its preview with the same filename stem and a `.webp` extension.
 PhotoSwipe uses the verified original dimensions for zoom and display.
@@ -90,7 +91,8 @@ Azure account keys, connection strings, or private SAS tokens in this public
 data file. Azure Blob Storage alone does not automatically resize images.
 Use pre-generated previews or an image transformation service for smaller
 gallery downloads. Only covers load on the overview; album pages use previews,
-and only the selected slide loads its full-quality viewing image.
+and only the selected slide loads its full-quality viewing image. The viewer
+shows only its backdrop while the photo loads, never an enlarged thumbnail.
 Masonry loads on populated album pages. PhotoSwipe loads only
 when an album contains photographs with verified viewing dimensions.
 Unknown albums return 404; an empty album includes a screen-reader-only status.
@@ -103,5 +105,26 @@ Run the photography regression checks with `python -m unittest discover -s tests
 Add the article as an HTML fragment in `static/blog/post-<id>.html`, then add
 its metadata to `static/js/blogPosts.js` with a unique ID and the matching
 `contentFile`. Image paths in metadata are relative to `static`.
-Posts are sorted newest first using `dateSort`; the newest post is featured
-automatically on `/blog`. Individual posts use `/blog-post?id=<id>`.
+`/blog` shows one article per project. Edit the consolidated articles in
+`static/blog/projects/<slug>.html`; sections run oldest to newest, with a
+single date in the article header. `blogProjects` holds each article's slug,
+title, cover and source post IDs. The complete originals, including mixed
+introductions and reflections, remain at `/blog?view=all` and `/blog-post?id=<id>`.
+## Importing blog images in VS Code
+
+Open the `IbrahimWebsite` workspace and allow automatic tasks when prompted.
+The **Watch website images for WebP** task uses local Python and Pillow 12+
+(`python -m pip install "Pillow>=12"` if missing). For an already open
+workspace, start it with **Tasks: Run Task**.
+
+Published blog images live in `static/images/blog` as WebPs. Use lowercase,
+hyphenated names that identify the project and subject, such as
+`carabiner-acrylic-prototype-front.webp`. Use the same filename in the article
+and any cover metadata. Only keep WebPs in the site; videos keep their original format.
+
+To convert a new image, drop a descriptively named JPG, JPEG, or static PNG into `static/images` or its blog subfolders.
+After the file settles, the watcher creates a same-name `.webp`, checks that
+it decodes at the expected dimensions, and removes the dropped copy. It
+keeps the input if conversion fails, the target already exists, or the image
+is animated. It skips the photography folder and images present at startup.
+Restart an already-running watcher to pick up changes to this workflow.

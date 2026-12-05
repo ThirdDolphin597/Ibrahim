@@ -1,0 +1,506 @@
+<p>For my sophomore robotics project, I built a lightbox that lights up a laser-engraved Microsoft Edge logo when I bring a magnet near the case. Under the acrylic panel are eight LEDs and a circuit board I designed and milled. The board sits on a magnetic tray that slides out so I can get to the wiring.</p>
+
+<section>
+<h2>From Breadboard to Circuit Board</h2>
+<img src="/static/images/blog/lightbox-reference-project.webp" alt="Example lightbox project" class="blog-post-img">
+<p class="blog-post-caption"><em>Example lightbox project - Credit: Noah Lewkowitz</em></p>
+
+<p>My circuit began with a breadboard prototype. This allowed me to test my circuit design quickly without committing to a permanent solution, as well as troubleshoot any problems. For my project, I used an ATmega32 microcontroller to control an LED light strip. I power the circuit through USB-C and use a toggle switch to control power to the LED light strip.</p>
+<img src="/static/images/blog/lightbox-breadboard-prototype.webp" alt="Breadboard prototype" class="blog-post-img">
+<p class="blog-post-caption"><em>Prototype breadboard</em></p>
+<p>The breadboard stage was crucial for debugging my circuit and ensuring all components work together as expected. I ran into some challenges with the programming cables not working correctly. Once I procured a working cable, I tested my code, a few simple lines controlling the color of the leds. With everything functioning correctly, it was time to design the PCB.</p>
+
+<h3>Drawing the Circuit in Fusion 360</h3>
+<p>Transitioning from breadboard to PCB was a fun process. I used Fusion 360 to create a schematic and layout for the components I would be using. One of the challenges was that I had to model the ATmega32 myself and create its schematics. While I found some parts from online Fusion libraries, I had to model and create schematics for the USB-C power board and the LED light strip from scratch.</p>
+<div class="blog-post-img-container">
+    <img src="/static/images/blog/lightbox-pcb-routing-path.webp" alt="PCB traces and routing">
+    <img src="/static/images/blog/lightbox-copper-trace-detail.webp" alt="PCB traces close-up">
+</div>
+<p class="blog-post-caption"><em>PCB trace routing patterns and copper path details</em></p>
+
+<h3>Milling the First Board</h3>
+<p>With the design finalized, it was time to manufacture the board. Using a PCB mill, I cut the copper traces from my layout.</p>
+<img src="/static/images/blog/lightbox-pcb-milling-machine.webp" alt="PCB milling machine" class="blog-post-img">
+<p class="blog-post-caption"><em>PCB mill </em></p>
+<p>The milling process removes copper to create the isolated traces and pads. It's fascinating to watch the precision machine carve out your design in real-time. The result is a professional-looking board ready for soldering.</p>
+<div class="blog-post-img-centered">
+    <img src="/static/images/blog/lightbox-pcb-render.webp" alt="Finished milled PCB">
+</div>
+<p class="blog-post-caption"><em>PCB 3D render</em></p>
+</section>
+
+<section>
+<h2>Why the LED Strip Stayed Dark</h2>
+<p>I soldered the components onto the freshly milled board. That was the easy part; getting the strip to light up took much longer.</p>
+
+<img src="/static/images/blog/lightbox-prototype-board-soldering.webp" alt="Solder" class="blog-post-img">
+<p class="blog-post-caption"><em>Soldering components onto the freshly milled PCB</em></p>
+
+<img src="/static/images/blog/lightbox-populated-board.webp" alt="PCB components" class="blog-post-img">
+<p class="blog-post-caption"><em>All components assembled on the PCB</em></p>
+
+<p>After soldering everything together, I powered on the PCB expecting to see the LED light up. Unfortunately, nothing happened. I spent hours trying to figure out what went wrong.</p>
+
+<p>First, I used my multimeter to check continuity and verify that 5V was being supplied to the LED. The power was there. I systematically checked each component, and I realized that all my components were being supplied power except the actual microcontroller. There was the problem!</p>
+
+<p>Using some short jumper wires, I created temporary traces to make sure everything else was working. My LED still wouldn't light up. So I tested all my components separately by adding them to a working board. Both the microcontroller and LED worked perfectly in isolation. This meant my PCB had a design flaw, but I couldn't pinpoint where.</p>
+
+<img src="/static/images/blog/lightbox-tested-circuit-board.webp" alt="Full board" class="blog-post-img">
+<p class="blog-post-caption"><em>The completed PCB ready for testing</em></p>
+
+<h3>A Loose LED Connector</h3>
+<p>In frustration, I threw my PCB on the table. And then... the light started working! I realized that the light strip connection had a problem - it needed to be bent in a specific way to make contact. As a temporary fix, I bent it to the right position.</p>
+
+<p>But when I decided to resolder it permanently, something went wrong and the light stopped working again. At that point, I decided to create another board from scratch. While I was at it, I also decided to change my switch to act as a software-controlled switch instead of a hardware one.</p>
+
+<img src="/static/images/blog/lightbox-led-connector-test.webp" alt="Light testing" class="blog-post-img-small">
+<p class="blog-post-caption"><em>The culprit</em></p>
+
+<h3>Using the Switch as an Input</h3>
+<p>For the new design, I implemented software control over the LED. Instead of the switch directly controlling power to the LED, it now sends a digital signal to the microcontroller. I used digital read pins to detect when the switch is pressed and toggle the LED on or off accordingly. This gives me much more control and flexibility over the behavior of the lightbox.</p>
+
+<p>Here's the actual code I used for controlling the LED light strip with Adafruit NeoPixel:</p>
+
+<pre><code>#include &lt;Adafruit_NeoPixel.h&gt;
+#include &lt;avr/power.h&gt;
+
+#define PIN 6
+#define NUMPIXELS 8
+
+int x;
+Adafruit_NeoPixel pixels = Adafruit_NeoPixel(NUMPIXELS, PIN, NEO_GRB + NEO_KHZ800);
+
+void setup() {
+  pinMode(2, INPUT);
+  pixels.begin();
+}
+
+void loop() {
+  x = digitalRead(2);
+  if (x == 1) {
+    pixels.setPixelColor(0, pixels.Color(0, 0, 0));
+    pixels.setPixelColor(1, pixels.Color(0, 0, 0));
+    pixels.setPixelColor(2, pixels.Color(0, 0, 0));
+    pixels.setPixelColor(3, pixels.Color(0, 0, 0));
+    pixels.setPixelColor(4, pixels.Color(0, 0, 0));
+    pixels.setPixelColor(5, pixels.Color(0, 0, 0));
+    pixels.setPixelColor(6, pixels.Color(0, 0, 0));
+    pixels.setPixelColor(7, pixels.Color(0, 0, 0));
+  } else {
+    pixels.setPixelColor(0, pixels.Color(85, 213, 85));
+    pixels.setPixelColor(1, pixels.Color(43, 195, 210));
+    pixels.setPixelColor(2, pixels.Color(64, 191, 255));
+    pixels.setPixelColor(3, pixels.Color(64, 191, 255));
+    pixels.setPixelColor(4, pixels.Color(5, 127, 215));
+    pixels.setPixelColor(5, pixels.Color(5, 127, 215));
+    pixels.setPixelColor(6, pixels.Color(16, 78, 146));
+    pixels.setPixelColor(7, pixels.Color(16, 78, 146));
+  }
+
+  pixels.show();
+}</code></pre>
+
+<p>The code uses the Adafruit NeoPixel library to control an LED strip. When the switch (pin 2) reads HIGH, the LEDs turn off. When it reads LOW, each pixel is set to a different color, creating a gradient effect from green to blue. The <code>pixels.show()</code> call updates the display with the new colors.</p>
+</section>
+
+<section>
+<h2>Programming the Startup Animation</h2>
+<p>Once the switch was an input, I could change what the lightbox did without rewiring it. I wanted an orange flash followed by a green-to-blue cascade, so I split the animation into two functions.</p>
+
+<pre style="overflow-x: auto; max-width: 100%;"><code>#include &lt;Adafruit_NeoPixel.&gt;
+#include &lt;avr/power.h&gt;
+
+#define NEO_PIN 6
+#define BUTTON_PIN 12
+#define NUMPIXELS 8
+#define PRESSED LOW
+
+Adafruit_NeoPixel pixels = Adafruit_NeoPixel(NUMPIXELS, NEO_PIN, NEO_GRB + NEO_KHZ800);
+
+void setup() {
+  pixels.begin();
+  pinMode(12,INPUT);
+}
+
+const uint8_t edge_colors[NUMPIXELS][3] = {
+  { 85, 213, 85 },
+  { 43, 195, 210 },
+  { 64, 191, 255 },
+  { 64, 191, 255 },
+  { 5, 127, 215 },
+  { 5, 127, 215 },
+  { 16, 78, 146 },
+  { 16, 78, 146 }
+};
+
+void set_edge_colors(int deelay) {
+  for (int led_idx = 0; led_idx < NUMPIXELS; led_idx++) {
+    pixels.setPixelColor(led_idx, pixels.Color(edge_colors[led_idx][0], edge_colors[led_idx][1], edge_colors[led_idx][2]));
+    delay(deelay);
+  }
+}
+
+void set_all_leds(int r, int g, int b) {
+  for (int i = 0; i < NUMPIXELS; i++) {
+    pixels.setPixelColor(i, pixels.Color(r, g, b));
+  }
+}
+
+
+
+void loop() {
+  int buttonState = digitalRead(BUTTON_PIN);
+  if (buttonState == PRESSED) {
+    set_all_leds(0, 0, 0);
+    delay(750);
+    set_all_leds(255, 3, 0);
+    delay(750);
+    set_edge_colors(100);
+  } else {
+    set_edge_colors(0);
+  }
+  pixels.show();
+}</code></pre>
+
+<h3>The LED Strip and Button Pins</h3>
+<pre style="overflow-x: auto; max-width: 100%;"><code>#include &lt;Adafruit_NeoPixel.h&gt;
+#include &lt;avr/power.h&gt;
+
+#define NEO_PIN 6
+#define BUTTON_PIN 12
+#define NUMPIXELS 8
+#define PRESSED LOW</code></pre>
+<p>The code starts by importing the necessary libraries. The <code>Adafruit_NeoPixel</code> library provides an easy interface for controlling WS2812B LED strips. The <code>avr/power.h</code> library is included for power management capabilities.</p>
+<p>I define constants for the pin connections: the LED strip is connected to pin 6, the button to pin 12, and I'm controlling 8 individual LEDs. The <code>PRESSED</code> constant is set to <code>LOW</code> because my button is configured with a pull-up resistor, meaning it reads LOW when pressed.</p>
+
+<pre style="overflow-x: auto; max-width: 100%;"><code>Adafruit_NeoPixel pixels = Adafruit_NeoPixel(NUMPIXELS, NEO_PIN, NEO_GRB + NEO_KHZ800);</code></pre>
+<p>This line creates the NeoPixel object that I'll use to control the LED strip. It specifies the number of pixels, which pin controls them, and the color format (<code>NEO_GRB</code>) along with the communication speed (<code>NEO_KHZ800</code> = 800 kHz).</p>
+
+<pre style="overflow-x: auto; max-width: 100%;"><code>void setup() {
+  pixels.begin();
+  pinMode(12,INPUT);
+}</code></pre>
+<p>In the setup function, I initialize the NeoPixel library with <code>pixels.begin()</code> and configure pin 12 as an input to read the button state.</p>
+
+<pre style="overflow-x: auto; max-width: 100%;"><code>const uint8_t edge_colors[NUMPIXELS][3] = {
+  { 85, 213, 85 },
+  { 43, 195, 210 },
+  { 64, 191, 255 },
+  { 64, 191, 255 },
+  { 5, 127, 215 },
+  { 5, 127, 215 },
+  { 16, 78, 146 },
+  { 16, 78, 146 }
+};</code></pre>
+<p>This 2D array stores RGB color values for each of the 8 LEDs. Each row represents one LED with red, green, and blue components (0-255). The colors create a gradient effect transitioning from green to blue.</p>
+
+<h3>Flashing and Fading the LEDs</h3>
+<pre style="overflow-x: auto; max-width: 100%;"><code>void set_edge_colors(int deelay) {
+  for (int led_idx = 0; led_idx < NUMPIXELS; led_idx++) {
+    pixels.setPixelColor(led_idx, pixels.Color(edge_colors[led_idx][0], 
+                                                edge_colors[led_idx][1], 
+                                                edge_colors[led_idx][2]));
+    delay(deelay);
+  }
+}</code></pre>
+<p>This function iterates through each LED and sets it to its corresponding color from the <code>edge_colors</code> array. The <code>deelay</code> parameter allows for a cascading animation effect—when set to a value like 100ms, each LED lights up sequentially. When set to 0, all LEDs update at once.</p>
+
+<pre style="overflow-x: auto; max-width: 100%;"><code>void set_all_leds(int r, int g, int b) {
+  for (int i = 0; i < NUMPIXELS; i++) {
+    pixels.setPixelColor(i, pixels.Color(r, g, b));
+  }
+}</code></pre>
+<p>This function sets all LEDs to the same color specified by the RGB parameters. I use this to create a uniform orange flash effect as well as turn all LEDs off.</p>
+
+<h3>Running the Sequence on a Button Press</h3>
+<pre style="overflow-x: auto; max-width: 100%;"><code>void loop() {
+  int buttonState = digitalRead(BUTTON_PIN);
+  if (buttonState == PRESSED) {
+    set_all_leds(0, 0, 0);
+    delay(750);
+    set_all_leds(255, 3, 0);
+    delay(750);
+    set_edge_colors(100);
+  } else {
+    set_edge_colors(0);
+  }
+  pixels.show();
+}</code></pre>
+<p>The main loop continuously reads the button state. When the button is pressed, it creates a dramatic startup sequence: first turning all LEDs off, then flashing them orange, and finally cascading through the gradient colors with a 100ms delay between each LED. When the button is not pressed, it immediately displays the gradient pattern. The <code>pixels.show()</code> call at the end sends the color data to the LED strip, making the changes visible.</p>
+
+<p>The button let me test the animation on its own. For the version that would go inside the box, I wanted to start the same sequence with a magnet. I kept a separate toggle switch for power.</p>
+</section>
+
+<section>
+<h2>Triggering the Lights with a Magnet</h2>
+<p>A snowstorm dropped 20 inches of snow and cut my shop time short, so I spent the time I had testing the Hall effect sensor on the breadboard. Unlike the button, it gave me a range of readings. I needed to see those values before I could decide when to start the animation.</p>
+
+<pre style="overflow-x: auto; max-width: 100%;"><code>#include &lt;Adafruit_NeoPixel.h&gt;
+#include &lt;avr/power.h&gt;
+
+#define NEO_PIN 6
+int analogPin = A0;
+#define NUMPIXELS 8
+#define PRESSED LOW
+
+Adafruit_NeoPixel pixels = Adafruit_NeoPixel(NUMPIXELS, NEO_PIN, NEO_GRB + NEO_KHZ800);
+
+void setup() {
+  pixels.begin();
+  pinMode(A0,INPUT);
+  Serial.begin(9600);
+}
+
+const uint8_t edge_colors[NUMPIXELS][3] = {
+  { 85, 213, 85 },
+  { 43, 195, 210 },
+  { 64, 191, 255 },
+  { 64, 191, 255 },
+  { 5, 127, 215 },
+  { 5, 127, 215 },
+  { 16, 78, 146 },
+  { 16, 78, 146 }
+  
+};
+
+void set_edge_colors(int deelay) {
+  for (int led_idx = 0; led_idx &lt; NUMPIXELS; led_idx++) {
+    pixels.setPixelColor(led_idx, pixels.Color(edge_colors[led_idx][0], edge_colors[led_idx][1], edge_colors[led_idx][2]));
+    delay(deelay);
+    pixels.show();
+  }
+
+}
+
+void set_all_leds(int r, int g, int b) {
+  for (int i = 0; i &lt; NUMPIXELS; i++) {
+    pixels.setPixelColor(i, pixels.Color(r, g, b));
+  }
+  pixels.show();
+}
+
+
+
+void loop() {
+  int buttonState = analogRead(analogPin);
+   Serial.println(buttonState);
+  if (buttonState &lt; 0.2) {
+    set_all_leds(0, 0, 0);
+    delay(250);
+    set_all_leds(255, 3, 0);
+    delay(750);
+    set_all_leds(0, 0, 0);
+    delay(250);
+    set_all_leds(255, 3, 0);
+    delay(250);
+    set_all_leds(0, 0, 0);
+    set_edge_colors(100);
+
+  } else {
+    set_edge_colors(0);
+
+  }
+    pixels.show();
+}</code></pre>
+
+<h3>Replacing the Button Input</h3>
+<pre style="overflow-x: auto; max-width: 100%;"><code>#define NEO_PIN 6
+int analogPin = A0;
+#define NUMPIXELS 8
+#define PRESSED LOW</code></pre>
+<p>The biggest change from the last version is ditching the button entirely. Instead of <code>#define BUTTON_PIN 12</code>, I'm now using <code>int analogPin = A0;</code> to hook up the Hall effect sensor. Since the sensor outputs an analog voltage that changes based on magnetic field strength, I need to read from an analog pin instead of just getting a simple HIGH/LOW from a digital pin.</p>
+
+<pre style="overflow-x: auto; max-width: 100%;"><code>void setup() {
+  pixels.begin();
+  pinMode(A0,INPUT);
+  Serial.begin(9600);
+}</code></pre>
+<p>I added <code>Serial.begin(9600)</code> so I can see what the sensor is actually reading in the Serial Monitor. This is important because I need to figure out what threshold value to use to detect when the magnet is close enough. Without being able to upload to my own board, this was going to be tricky—more on that later.</p>
+
+<h3>Showing Each LED as It Lights Up</h3>
+<pre style="overflow-x: auto; max-width: 100%;"><code>void set_edge_colors(int deelay) {
+  for (int led_idx = 0; led_idx &lt; NUMPIXELS; led_idx++) {
+    pixels.setPixelColor(led_idx, pixels.Color(edge_colors[led_idx][0], edge_colors[led_idx][1], edge_colors[led_idx][2]));
+    delay(deelay);
+    pixels.show();
+  }
+}</code></pre>
+<p>I also added <code>pixels.show()</code> inside the loop this time. Before, I was only calling it once at the very end, which meant the cascading animation wouldn't actually show each LED lighting up one by one. Now with <code>pixels.show()</code> called inside the loop, each LED updates immediately, giving you that nice waterfall effect.</p>
+
+<pre style="overflow-x: auto; max-width: 100%;"><code>void set_all_leds(int r, int g, int b) {
+  for (int i = 0; i &lt; NUMPIXELS; i++) {
+    pixels.setPixelColor(i, pixels.Color(r, g, b));
+  }
+  pixels.show();
+}</code></pre>
+<p>Same thing here—I added the <code>pixels.show()</code> call so the color changes actually display on the strip immediately.</p>
+
+<h3>Reading the Magnetic Field</h3>
+<pre style="overflow-x: auto; max-width: 100%;"><code>int buttonState = analogRead(analogPin);
+Serial.println(buttonState);</code></pre>
+<p>Instead of <code>digitalRead(BUTTON_PIN)</code> which gives me 0 or 1, I'm now using <code>analogRead(analogPin)</code> to get values from 0-1023. The Serial output prints the sensor value so I can watch it change as I move a magnet around.</p>
+
+<pre style="overflow-x: auto; max-width: 100%;"><code>if (buttonState &lt; 0.2) {</code></pre>
+<p>Instead of <code>if (buttonState == PRESSED)</code>, I'm now comparing the analog value to a threshold. When the magnetic field is strong enough, the sensor value drops below (x) and triggers the LED sequence. The exact threshold value needs to be tuned based on how sensitive I want the activation to be.</p>
+
+<h3>Getting Sensor Readings over Serial</h3>
+<p>Here's where things got annoying. When I tried to upload this sketch to my microcontroller, I got this error:</p>
+<pre style="overflow-x: auto; max-width: 100%;"><code>avrdude: ser_open(): can't open device "\\.\COM3": Access is denied</code></pre>
+<p>Basically, Windows wouldn't let the Arduino IDE access COM3. I'm not sure if something else is holding onto that port or if there's a driver issue, but it was blocking me from uploading. Since I need to see the actual sensor readings to calibrate the threshold, I had to get creative. My solution was to email the code to a friend with a working Arduino setup and have them upload it for me from their device. It's not ideal—it's slow and makes iteration harder—but it's the only way I could get the sensor data I need right now.</p>
+</section>
+
+<section>
+<h2>Designing a Removable Electronics Tray</h2>
+<p>The magnetic trigger shaped the enclosure design. I wanted the sensor close enough to the outside wall to pick up the magnet, but I also wanted to pull the board out for repairs.</p>
+
+<p>Before diving into the enclosure design, I needed to update my PCB model in CAD. I had a previous model from earlier in the project, but it didn't include the Hall effect sensor or the pull-up resistor I added for the sensor circuit. These components needed to be modeled accurately so I could design the enclosure around them and make sure everything would fit properly.</p>
+
+<img src="/static/images/blog/lightbox-hall-sensor-board-cad.webp" alt="Finalized PCB with Hall effect sensor" class="blog-post-img">
+<p class="blog-post-caption"><em>Updated PCB design with Hall effect sensor and pull-up resistor</em></p>
+
+<p>I spent time doing better routing on this version of the PCB to try to make all the connections work. Unfortunately, I wasn't able to connect all traces—my power line doesn't reach across the board properly, so I'll have to use a jumper wire to bridge that connection. It's not ideal, but it'll have to do.</p>
+
+<img src="/static/images/blog/lightbox-sensor-power-traces.webp" alt="PCB trace design" class="blog-post-img">
+<p class="blog-post-caption"><em>Trace routing with dedicated power lines for the Hall effect sensor</em></p>
+
+<p>With the PCB model updated, I started designing the actual enclosure. I decided to go with a rounded base—something that would look clean and modern sitting on my table. The base is where the acrylic panel will attach, and it needed to be designed carefully to diffuse the LED light properly while holding everything securely.</p>
+
+<img src="/static/images/blog/lightbox-rounded-base-cad.webp" alt="LED lightbox enclosure design - front view" class="blog-post-img">
+<p class="blog-post-caption"><em>Rounded base design showing where the acrylic panel will attach</em></p>
+
+<h3>A Magnetic Back Panel</h3>
+<p>One of the features I'm most excited about is the magnetic back panel. Instead of screwing the back on permanently, I designed it to be held in place magnetically. This means the entire back panel comes off easily alongside the PCB, which makes it much simpler to access the electronics for troubleshooting or future modifications.</p>
+
+<p>The magnets will be embedded in both the base and the back panel, creating a strong hold while still allowing for easy removal. This was a design decision that should save me a lot of headaches down the road if I need to make any changes or repairs.</p>
+
+<img src="/static/images/blog/lightbox-magnetic-back-panel.webp" alt="LED lightbox enclosure design - assembled view" class="blog-post-img">
+<p class="blog-post-caption"><em>Back panel design that attaches magnetically with the PCB mounted inside</em></p>
+
+<h3>Leaving Room for the Sensor and Wires</h3>
+<p>I'm still working on making sure everything fits properly. The LED strip needs to be held in a position where it's directly under the acrylic to create even light distribution across the entire surface.</p>
+
+<p>One challenge is that the Hall effect sensor will be positioned close to the side of the board. This means I'll have to design a specific spot in the enclosure for it to fit properly while still being able to pick up the magnet reliably. The sensor needs to be close enough to the surface for activation, but it can't interfere with the other components or the enclosure walls.</p>
+
+<img src="/static/images/blog/lightbox-hall-effect-sensor.webp" alt="Hall effect sensor" class="blog-post-img">
+<p class="blog-post-caption"><em>Hall effect sensor</em></p>
+
+<p>Another thing I realized is that I'll need to make the wires between the PCB and LED strip pretty long. Since the back panel slides out with the PCB attached, the wires need enough length to allow the whole assembly to come out without putting strain on the connections.</p>
+
+<p>That left two things to settle in CAD: how to fasten the board to the removable panel, and where the acrylic would sit above the strip.</p>
+</section>
+
+<section>
+<h2>Fitting the Board, Ports, and Magnets</h2>
+<p>I started by finalizing the breadboard PCB and fully testing the Hall effect sensor. Once that was working reliably, I shifted focus to the final PCB: updating component packages, improving trace reliability, and adding a USB‑C breakout so the board could sit cleanly in the enclosure.</p>
+
+<p>With the PCB design locked in, I dropped it into the draft enclosure model and added a toggle switch and the Hall effect sensor model. The goal was to make a box where the PCB and all electronics slide out together on a tray, while keeping the USB‑C connector aligned to a cutout in the case.</p>
+
+<p>I refined the PCB traces so no nets are left hanging or unconnected. This cleaned up the routing and made the design ready for fabrication.</p>
+<img src="/static/images/blog/lightbox-cleaned-pcb-routing.webp" alt="Updated routing on the lightbox PCB" class="blog-post-img blog-post-img-small">
+<p class="blog-post-caption"><em>Cleaned-up PCB routing.</em></p>
+
+<p>I also added a complete model of the USB-C breakout board. The breakout model makes it easy to create a matching cutout in the box so the port sits flush and the board can be secured in place.</p>
+<img src="/static/images/blog/lightbox-usb-c-breakout-cad.webp" alt="USB-C breakout mounted on the lightbox PCB" class="blog-post-img">
+<p class="blog-post-caption"><em>USB‑C breakout on PCB.</em></p>
+
+<h3>The Front Panel and Rear Ports</h3>
+<p>I went with a Microsoft Edge logo as a joke. Microsoft Edge is so overhated, so I decided to use its logo in my lightbox. This is the front view of the lightbox.</p>
+<img src="/static/images/blog/lightbox-enclosure-front-logo.webp" alt="Front of the assembled enclosure with the Edge logo" class="blog-post-img">
+<p class="blog-post-caption"><em>Box front with the Microsoft Edge logo and the assembled enclosure look.</em></p>
+
+<p>This view shows the back of the box with the USB‑C port cutout, the toggle switch, and the pull tab. The entire box is designed so the PCB and electronics slide out on a tray; the PCB mounts to that tray with screws, and the USB‑C breakout lines up with the port opening.</p>
+<img src="/static/images/blog/lightbox-enclosure-rear-ports.webp" alt="Rear of the lightbox enclosure with the USB-C port and pull tab" class="blog-post-img">
+<p class="blog-post-caption"><em>Back view showing the USB‑C port, toggle switch, and pull-tab tray.</em></p>
+
+<p>A closer look at the electronics tray out of the box. The tray holds the PCB, the USB‑C breakout, and the switch, as well as the LED light strip.</p>
+<img src="/static/images/blog/lightbox-tray-layout.webp" alt="Electronics tray and diffuser layout inside the lightbox" class="blog-post-img">
+<p class="blog-post-caption"><em>Internal layout highlighting the PCB tray and diffuser stack.</em></p>
+
+<p>The tray is designed to slide in and out of the box so I can quickly access the electronics. It holds all the electronics except the Hall effect sensor, while keeping the wiring contained and tidy.</p>
+<video class="blog-post-img" controls autoplay loop muted playsinline>
+    <source src="/static/images/blog/Lightbox.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+<p class="blog-post-caption"><em>Lightbox video — Shows the tray sliding in/out and how the assembly fits together.</em></p>
+
+<h3>Laying Out the Magnets</h3>
+<p>As mentioned before, the tray attaches to the box with magnets. For this case I used twelve 6mm x 2mm magnets. I designed six holes on the top and six on the bottom to hold everything together firmly while still allowing easy removal. I plan to superglue the magnets into their slots.</p>
+<div class="blog-post-img-container">
+    <img src="/static/images/blog/lightbox-upper-magnet-layout.webp" alt="Magnet layout in the upper enclosure half">
+    <img src="/static/images/blog/lightbox-lower-magnet-layout.webp" alt="Magnet layout in the lower enclosure half">
+</div>
+<p class="blog-post-caption"><em>Magnet hole layouts for top and bottom halves.</em></p>
+
+<p>A side cross section showing the magnet holes, the PCB tray, the LED holder, the Hall effect sensor, and the acrylic diffuser. This view makes it clear how everything stacks together and how the final assembly is intended to operate.</p>
+<img src="/static/images/blog/lightbox-enclosure-cross-section.webp" alt="Cross section of the lightbox enclosure" class="blog-post-img">
+<p class="blog-post-caption"><em>Cross section showing internal layers and magnet placement.</em></p>
+</section>
+
+<section>
+<h2>Printing the Enclosure and Wiring the Board</h2>
+<p>The CAD model showed the parts fitting together, but it didn't tell me whether the connectors would clear the tray. To check that, I needed the milled board and a print of the enclosure.</p>
+
+<p>I started by milling the PCB on the CNC. Once it was cut, I superglued all the headers into place to hold them steady, then soldered everything down. After soldering, I ran a quick test and it all worked first try.</p>
+<img src="/static/images/blog/lightbox-first-soldered-board.webp" alt="Final soldered PCB" class="blog-post-img blog-post-img-small" style="transform: rotate(-90deg);">
+<p class="blog-post-caption"><em>The fully soldered PCB with all components mounted.</em></p>
+
+<p>I also wired up the LED strip and toggle switch. The toggle switch controls power to the LEDs, keeping the circuit simple and functional.</p>
+<img src="/static/images/blog/lightbox-led-strip-and-switch.webp" alt="LED strip and toggle switch" class="blog-post-img">
+<p class="blog-post-caption"><em>LED strip and toggle switch wired up and tested.</em></p>
+
+<h3>Fitting the Printed Parts</h3>
+<p>The tray and box both printed cleanly. The fit between them is snug and everything lines up as it should.</p>
+<img src="/static/images/blog/lightbox-printed-enclosure-parts.webp" alt="3D printed enclosure parts" class="blog-post-img">
+<p class="blog-post-caption"><em>Freshly printed enclosure parts.</em></p>
+
+<p>I placed the PCB into the tray and it fits perfectly. The only issue was that some of the connectors made the board a bit too long for the tray, so I had to trim a few pins and bend others to make everything sit flush. The LED strip slots right onto the tray without any problems.</p>
+<img src="/static/images/blog/lightbox-printed-electronics-tray.webp" alt="PCB mounted in the tray" class="blog-post-img">
+<p class="blog-post-caption"><em>3D printed tray.</em></p>
+
+<img src="/static/images/blog/lightbox-assembled-electronics-tray.webp" alt="Tray assembly with all electronics" class="blog-post-img">
+<p class="blog-post-caption"><em>Tray assembly with PCB in place.</em></p>
+
+<p>The box printed nicely and the tray slides in and out smoothly. I’ve already glued the magnets into the base of the box. I’ll glue the matching magnets into the tray later to complete the magnetic closure.</p>
+<img src="/static/images/blog/lightbox-printed-base-with-magnets.webp" alt="The assembled box" class="blog-post-img">
+<p class="blog-post-caption"><em>The printed box with magnets glued into the base.</em></p>
+</section>
+
+<section>
+<h2>Fixing the Floating Sensor Pin</h2>
+<p>When I first tested everything, the LEDs worked perfectly and the toggle switch functioned as expected, but the Hall effect sensor wasn't responding at all. I went through the circuit trying to figure out what went wrong. After some investigation, I realized the issue—the Hall effect sensor pin was floating. The pull-up resistor wasn't even attached, so the input was reading random noise instead of clean signals. It needed to be connected to the switch. This was a significant enough problem that I had to remake the entire PCB to fix it properly.</p>
+
+<h3>Milling and Soldering the Revised Board</h3>
+<p>I started by milling the new PCB with the corrected circuit design. This time, I made sure the pull-up resistor was properly connected in the layout. I measured everything carefully and milled it on the CNC.</p>
+<img src="/static/images/blog/lightbox-revised-board-milling.webp" alt="Milling the PCB" class="blog-post-img">
+<p class="blog-post-caption"><em>Milling the new PCB with the fixed design.</em></p>
+
+</p>
+<img src="/static/images/blog/lightbox-final-board-assembly.webp" alt="Final board assembly" class="blog-post-img">
+<p class="blog-post-caption"><em>Final board assembly ready for soldering.</em></p>
+
+<p>I started by supergluing all the plastic connectors to the PCB to make everything solid and stable. Once the glue set, I soldered all the connections. Then I added the two 10k resistors, the button, and the capacitor to complete the circuit.</p>
+<img src="/static/images/blog/lightbox-revised-board-soldering.webp" alt="Soldering components" class="blog-post-img">
+<p class="blog-post-caption"><em>Soldering components to the PCB.</em></p>
+
+<p>After all the soldering was complete, the PCB was fully assembled with all the components securely attached. The plastic connectors were solidly bonded to the board, and all the electronic components—including the resistors, button, and capacitor—were properly soldered in place.</p>
+<img src="/static/images/blog/lightbox-revised-soldered-board.webp" alt="Completed PCB" class="blog-post-img">
+<p class="blog-post-caption"><em>Completed PCB with all components soldered and attached.</em></p>
+
+<h3>Choosing the Acrylic Diffuser</h3>
+<p>I laser cut and etched a couple of different versions of the Edge logo to see which would work best. I made some black and white versions as well as a color one to test different design options. After comparing them, the color version came out best (bottom right).</p>
+<img src="/static/images/blog/lightbox-laser-etch-tests.webp" alt="Testing Edge logo versions" class="blog-post-img">
+<p class="blog-post-caption"><em>Testing different laser-etched versions of the Edge logo.</em></p>
+
+<p>With the new PCB design, I needed a new tray to match the updated screw holes. I printed a fresh tray that will allow me to mount everything properly. Soon I'll mount all the components together and install the magnets.</p>
+<img src="/static/images/blog/lightbox-revised-tray-screw-holes.webp" alt="New tray for the PCB" class="blog-post-img">
+<p class="blog-post-caption"><em>The new tray with matching screw holes for the updated PCB.</em></p>
+</section>
+
+<section>
+<h2>Lighting the Engraved Acrylic</h2>
+<p>I laser-cut the acrylic panel with the Microsoft Edge logo and installed it above the LED strip. With the box assembled, I tried the magnet several times. The sensor picked it up through the plastic each time, and the LEDs lit the engraving from below.</p>
+<img src="/static/images/blog/lightbox-finished-edge-logo.webp" alt="Finished lightbox" class="blog-post-img">
+<p class="blog-post-caption"><em>The completed lightbox glowing with the Microsoft Edge logo visible through the acrylic.</em></p>
+<img src="/static/images/blog/lightbox-etched-acrylic-logo.webp" alt="Acrylic diffuser" class="blog-post-img">
+<p class="blog-post-caption"><em>The Microsoft Edge logo laser cut on 1/8th inch acrylic.</em></p>
+</section>
