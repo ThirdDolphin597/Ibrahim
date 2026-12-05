@@ -31,12 +31,14 @@
 .photo-skip { position: fixed; top: 8px; left: 16px; z-index: 1100; padding: 10px 20px; background: var(--bg-color); transform: translateY(-150%); }
 .photo-skip:focus { transform: translateY(0); }
 #photo-error { color: var(--text-secondary); line-height: 1.8; }
-.photography-page .pswp__button--download { display: inline-flex; align-items: center; width: auto; padding: 0 12px; color: white; font: inherit; }
+.photography-page .pswp__button--download {
+    opacity: 1;
+}
 .photo-grid { position: relative; display: flex; flex-wrap: wrap; gap: 0 1.33%; }
 .photo-grid-sizer, .photo-item { width: 24%; }
 .photo-grid-sizer, .photo-gutter-sizer { position: absolute; height: 0; visibility: hidden; pointer-events: none; }
 .photo-gutter-sizer { width: 1.33%; }
-.photo-item { display: block; margin-bottom: 1.33%; overflow: hidden; border-radius: 4px; cursor: zoom-in; }
+.photo-item { display: block; margin-bottom: 1.33%; overflow: hidden; border-radius: 4px; cursor: pointer; }
 .photo-item img { display: block; width: 100%; height: auto; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .photo-item--unmeasured img { aspect-ratio: 1; object-fit: cover; background: var(--hover-bg); }
 .photo-item:hover img { transform: scale(1.03); }

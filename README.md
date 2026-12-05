@@ -80,11 +80,9 @@ URL-safe names; every album's `section` must exist in `sections`.
 An optional zero-based `cover_index` selects the cover (default: first photo).
 `width` and `height` are the viewing image's actual dimensions. Preview images
 must have the same aspect ratio; optional `srcset` provides responsive previews.
-An optional `original` URL links to a full-resolution copy from the viewer.
-The viewer opens originals in a new tab rather than claiming a cross-origin
-link will force a download.
+An optional `original` URL specifies a separate full-resolution download.
 
-Viewing loads images directly. The viewer's Download button streams the
+Viewing loads images directly. The viewer's top-right download icon streams the
 selected original through Flask as an attachment using the source filename.
 Downloads use the site's bandwidth; no Azure credential is required.
 Use public read-only blob URLs or a public image-delivery service. Never put

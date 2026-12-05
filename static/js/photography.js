@@ -90,27 +90,11 @@ document.addEventListener('DOMContentLoaded', () => {
             tagName: 'a',
             title: 'Download original photograph',
             ariaLabel: 'Download original photograph',
-            html: 'Download',
+            html: '<svg class="pswp__icn" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 7v14m-6-6 6 6 6-6M7 23v3h18v-3" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
             onInit: (element, pswp) => {
                 element.setAttribute('download', '');
                 pswp.on('change', () => {
                     element.href = pswp.getItemData(pswp.currIndex).element.dataset.downloadUrl;
-                });
-            }
-        });
-        lightbox.pswp.ui.registerElement({
-            name: 'original',
-            order: 8,
-            isButton: true,
-            tagName: 'a',
-            title: 'Open original photograph in a new tab',
-            ariaLabel: 'Open original photograph in a new tab',
-            html: '<svg class="pswp__icn" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v15m-6-6 6 6 6-6M7 23v4h18v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-            onInit: (element, pswp) => {
-                element.target = '_blank';
-                element.rel = 'noopener noreferrer';
-                pswp.on('change', () => {
-                    element.href = pswp.getItemData(pswp.currIndex).element.dataset.originalUrl;
                 });
             }
         });
