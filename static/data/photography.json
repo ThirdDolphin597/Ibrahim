@@ -6,6 +6,7 @@
     "november": {
       "title": "November",
       "section": "boston",
+      "preview_base": "/static/images/photography/november-previews/",
       "source": "photography-sources.json"
     }
   }

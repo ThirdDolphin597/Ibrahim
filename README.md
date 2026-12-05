@@ -45,8 +45,10 @@ Combine its `base_url` with each filename to obtain the original image URL.
 This source inventory contains no credentials. An album's `source` field
 can reference this file to populate its photographs in the supplied order.
 The November album under Boston uses all 54 supplied filenames, with
-IMG_9419 as its cover. November uses original URLs for previews and opens
-photos in PhotoSwipe using the verified dimensions.
+IMG_9419 as its cover. Its `preview_base` points to local WebP previews (800px
+maximum long edge, quality 78, no embedded metadata). When adding a source
+photo, export its preview with the same filename stem and a `.webp` extension.
+PhotoSwipe uses the verified original dimensions for zoom and display.
 Album images retain their natural portrait or landscape proportions after
 loading. Masonry places each photograph in the shortest available column;
 temporary square placeholders keep unavailable images from collapsing.
@@ -90,8 +92,8 @@ Azure account keys, connection strings, or private SAS tokens in this public
 data file. Azure Blob Storage alone does not automatically resize images.
 Use pre-generated previews or an image transformation service for smaller
 gallery downloads. Only covers load on the overview; album pages use previews,
-and viewing images load on opening (with one adjacent image preloaded).
-Masonry and imagesLoaded load on populated album pages. PhotoSwipe loads only
+and only the selected slide loads its full-quality viewing image.
+Masonry loads on populated album pages. PhotoSwipe loads only
 when an album contains photographs with verified viewing dimensions.
 Unknown albums return 404; an empty album includes a screen-reader-only status.
 Restart/redeploy after editing the JSON, which is loaded at app startup.

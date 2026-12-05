@@ -1,9 +1,12 @@
 from flask import Flask, Response, abort, render_template, request, send_from_directory
 import json
+import mimetypes
 from pathlib import Path
 from urllib.error import URLError
 from urllib.parse import unquote, urlsplit
 from urllib.request import Request, urlopen
+
+mimetypes.add_type('image/webp', '.webp')
 
 app = Flask(__name__, 
             static_folder='static',
@@ -17,7 +20,7 @@ for album in photography_data['albums'].values():
         with (Path(app.static_folder) / 'data' / album['source']).open(encoding='utf-8') as source:
             inventory = json.load(source)
         album['photos'] = [{
-            'preview': inventory['base_url'] + filename,
+            'preview': album['preview_base'] + Path(filename).stem + '.webp',
             'display': inventory['base_url'] + filename,
             'width': width,
             'height': height,

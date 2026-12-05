@@ -118,12 +118,18 @@ class PhotographyTests(unittest.TestCase):
         self.assertEqual([link['href'] for link in page.links if link.get('class', '').startswith('photo-album')],
                          ['/photography/november'])
         self.assertEqual(len(page.images), 1)
-        self.assertEqual(page.images[0]['src'], 'https://photosibrahim.blob.core.windows.net/photos/IMG_9419.png')
+        self.assertEqual(page.images[0]['src'], '/static/images/photography/november-previews/IMG_9419.webp')
         response = self.client.get('/photography/november')
         self.assertEqual(response.status_code, 200)
         page = LinkParser(response.get_data(as_text=True))
         self.assertEqual(len(page.images), 54)
-        self.assertEqual(page.images[-1]['src'], 'https://photosibrahim.blob.core.windows.net/photos/IMG_9908.png')
+        originals = [link['href'] for link in page.links if 'data-download-url' in link]
+        for image, original in zip(page.images, originals):
+            name = original.rsplit('/', 1)[1].removesuffix('.png')
+            self.assertEqual(image['src'], f'/static/images/photography/november-previews/{name}.webp')
+            with self.client.get(image['src']) as preview:
+                self.assertEqual(preview.mimetype, 'image/webp')
+                self.assertEqual(preview.status_code, 200)
         self.assertTrue(all(int(image['width']) > 0 and int(image['height']) > 0 for image in page.images))
         self.assertTrue(any('photoswipe' in script.get('src', '') for script in page.scripts))
         self.assertEqual([link['data-download-url'] for link in page.links if 'data-download-url' in link],

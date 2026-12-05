@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
-    if (typeof Masonry === 'undefined' || typeof imagesLoaded === 'undefined') {
+    if (typeof Masonry === 'undefined') {
         const message = 'The gallery tools could not load. Refresh to try again, or open a photograph directly.';
         showError(message);
         return;
@@ -42,7 +42,6 @@ document.addEventListener('DOMContentLoaded', () => {
         gutter: '.photo-gutter-sizer',
         percentPosition: true
     });
-    imagesLoaded(grid).on('progress', () => layout.layout());
 
     if (!grid.querySelector('a[data-pswp-width][data-pswp-height]')) {
         return;
@@ -58,7 +57,8 @@ document.addEventListener('DOMContentLoaded', () => {
         pswpModule: PhotoSwipe,
         bgOpacity: 0.95,
         padding: { top: 48, bottom: 24, left: 16, right: 16 },
-        preload: [0, 1],
+        preload: [0, 0],
+        preloadFirstSlide: false,
         initialZoomLevel: zoomLevels => Math.min(
             zoomLevels.panAreaSize.x / zoomLevels.elementSize.x,
             zoomLevels.panAreaSize.y / zoomLevels.elementSize.y
@@ -66,6 +66,21 @@ document.addEventListener('DOMContentLoaded', () => {
         secondaryZoomLevel: zoomLevels => zoomLevels.initial * 2,
         maxZoomLevel: zoomLevels => zoomLevels.initial * 4,
         errorMsg: 'The photograph could not be loaded. Please try again.'
+    });
+    // PhotoSwipe mounts neighbouring slides for swiping even with preloading off.
+    const deferredImages = new WeakSet();
+    lightbox.on('contentLoadImage', event => {
+        const { content } = event;
+        if (content.slide && !content.slide.isActive) {
+            event.preventDefault();
+            content.element.src = content.data.msrc;
+            deferredImages.add(content);
+        }
+    });
+    lightbox.on('contentActivate', ({ content }) => {
+        if (deferredImages.delete(content)) {
+            content.loadImage(false);
+        }
     });
     lightbox.on('uiRegister', () => {
         lightbox.pswp.ui.registerElement({
