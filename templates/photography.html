@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% set viewer_photos = album.photos | selectattr('width') | selectattr('height') | list if album else [] %}
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -9,7 +10,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/photography.css') }}">
-    {% if album and album.photos %}
+    {% if viewer_photos %}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.3.7/photoswipe.min.css">
     {% endif %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +25,7 @@
     </script>
 </head>
 <body class="photography-page{% if album %} photography-album-page{% endif %}">
+    <a href="#photo-main" class="photo-skip">Skip to photographs</a>
     <header class="header">
         <div class="nav-container">
             <div class="nav-brand">
@@ -44,7 +46,7 @@
         </div>
     </header>
 
-    <main class="photo-main">
+    <main class="photo-main" id="photo-main">
         <div class="photo-shell">
             {% if album %}
             <div class="photo-back-row">
@@ -53,40 +55,42 @@
                     Back
                 </a>
             </div>
-            {% endif %}
-            <header class="photo-hero{% if album %} photo-hero--album{% endif %}">
-                {% if album %}
+            <header class="photo-hero photo-hero--album">
                 <span class="photo-section-label">{{ sections[album.section] }}</span>
-                {% endif %}
-                <h1>{{ album.title if album else 'Photography' }}</h1>
-                {% if album %}
-                <p class="photo-description">{{ album.description }}</p>
-                {% endif %}
+                <h1>{{ album.title }}</h1>
             </header>
+            {% else %}
+            <header class="photo-hero">
+                <h1>Photography</h1>
+            </header>
+            {% endif %}
+            <p id="photo-error" role="alert" hidden></p>
             {% if album %}
             {% if album.photos %}
-            <p id="photo-error" role="alert" hidden></p>
             <section class="photo-grid" id="photo-gallery" aria-label="{{ album.title }} photographs">
                 <div class="photo-grid-sizer" aria-hidden="true"></div>
                 <div class="photo-gutter-sizer" aria-hidden="true"></div>
                 {% for photo in album.photos %}
-                <a class="photo-item" href="{{ photo.display }}" data-download-url="{{ url_for('photography_download', album_slug=album_slug, photo_index=loop.index0) }}" data-pswp-width="{{ photo.width }}" data-pswp-height="{{ photo.height }}" aria-label="Open photo: {{ photo.alt }}">
-                    <img src="{{ photo.preview }}" {% if photo.srcset %}srcset="{{ photo.srcset }}" sizes="(max-width: 768px) 88vw, (max-width: 1024px) 43vw, 336px"{% endif %} alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
+                <a class="photo-item{% if not photo.width or not photo.height %} photo-item--unmeasured{% endif %}" href="{{ photo.display }}" data-original-url="{{ photo.original | default(photo.display) }}" data-download-url="{{ url_for('photography_download', album_slug=album_slug, index=loop.index0) }}" {% if photo.width and photo.height %}data-pswp-width="{{ photo.width }}" data-pswp-height="{{ photo.height }}"{% endif %} aria-label="Open photo: {{ photo.alt }}">
+                    <img src="{{ photo.preview }}" {% if photo.srcset %}srcset="{{ photo.srcset }}" sizes="(max-width: 768px) 88vw, (max-width: 1024px) 43vw, 336px"{% endif %} alt="{{ photo.alt }}" {% if photo.width and photo.height %}width="{{ photo.width }}" height="{{ photo.height }}"{% endif %} loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async">
                 </a>
                 {% endfor %}
             </section>
+            {% else %}
+            <p class="visually-hidden">Photographs for this collection are on their way.</p>
             {% endif %}
             {% else %}
+            {% if albums %}
             {% for section_slug, section_title in sections.items() %}
             <section class="photo-section" aria-labelledby="section-{{ section_slug }}">
                 <h2 class="photo-section-title" id="section-{{ section_slug }}">{{ section_title }}</h2>
                 <div class="photo-albums">
                 {% for slug, collection in albums.items() if collection.section == section_slug %}
-                    <a href="{{ url_for('photography_album', album_slug=slug) }}" class="photo-album photo-tone--{{ section_slug }}{% if collection.photos %} photo-album--illustrated{% endif %}">
+                    <a href="{{ url_for('photography_album', album_slug=slug) }}" class="photo-album{% if collection.photos %} photo-album--illustrated{% endif %}">
                         <div class="photo-album-cover">
                             {% if collection.photos %}
                             {% set cover = collection.photos[collection.cover_index | default(0)] %}
-                            <img src="{{ cover.preview }}" {% if cover.srcset %}srcset="{{ cover.srcset }}" sizes="(max-width: 600px) 88vw, (max-width: 1000px) 44vw, 460px"{% endif %} alt="" width="{{ cover.width }}" height="{{ cover.height }}" loading="lazy" decoding="async">
+                            <img src="{{ cover.preview }}" {% if cover.srcset %}srcset="{{ cover.srcset }}" sizes="(max-width: 600px) 88vw, (max-width: 1000px) 44vw, 460px"{% endif %} alt="" {% if cover.width and cover.height %}width="{{ cover.width }}" height="{{ cover.height }}"{% endif %} loading="lazy" decoding="async">
                             {% endif %}
                         </div>
                         <div class="photo-album-details">
@@ -97,6 +101,7 @@
                 </div>
             </section>
             {% endfor %}
+            {% endif %}
             {% endif %}
         </div>
     </main>
@@ -122,9 +127,11 @@
     {% if album and album.photos %}
     <script src="https://unpkg.com/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" defer></script>
     <script src="https://unpkg.com/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" defer></script>
+    {% endif %}
+    {% if viewer_photos %}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.3.7/umd/photoswipe.umd.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.3.7/umd/photoswipe-lightbox.umd.min.js" defer></script>
-    <script src="{{ url_for('static', filename='js/photography.js') }}" defer></script>
     {% endif %}
+    <script src="{{ url_for('static', filename='js/photography.js') }}" defer></script>
 </body>
 </html>

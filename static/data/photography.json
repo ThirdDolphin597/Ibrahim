@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "boston": "Boston"
+  },
+  "albums": {
+    "november": {
+      "title": "November",
+      "section": "boston",
+      "source": "photography-sources.json"
+    }
+  }
+}
