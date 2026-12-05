@@ -197,13 +197,18 @@ const blogProjects = [
     { slug: 'tool-pouch', unlisted: true, title: 'Bike Tool Pouch Mount', posts: [13, 14], cover: 'bike-tool-pouch-strap-slots.webp', description: 'Reworking the dimensions and Velcro straps so a tool pouch can move between bikes.' },
     { slug: 'led-lightbox', title: 'LED Lightbox', posts: [1, 2, 3, 4, 5, 6, 7, 8, 9], cover: 'lightbox-finished-edge-logo.webp', description: 'Building the lightbox from its first breadboard circuit through PCB revisions, sensor debugging, and final assembly.' },
     { slug: 'camera-cage', title: 'Camera Cage and Handle', posts: [9], cover: 'camera-rig-lens-and-light.webp', description: 'Designing a camera cage and handle, revising the fit, and planning the waterjet cuts.' },
-    { slug: 'sumo-bot', title: 'Sumo Bot', posts: [12], cover: 'sumo-bot-chassis-prototype.webp', description: 'Building and testing an autonomous sumo bot, from drivetrain traction to detecting the edge of the ring.' },
+    { slug: 'sumo-bot', title: 'Sumo Bot', posts: [12], startMonth: '2026-04', cover: 'sumo-bot-chassis-prototype.webp', description: 'Building and testing an autonomous sumo bot, from drivetrain traction to detecting the edge of the ring.' },
 ].map(project => {
-    const latest = blogPosts.find(post => project.posts.includes(post.id));
+    const sources = blogPosts.filter(post => project.posts.includes(post.id));
+    const first = sources[sources.length - 1];
+    const dateSort = project.startMonth ? new Date(project.startMonth) : first.dateSort;
+    const date = project.startMonth
+        ? dateSort.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+        : first.date;
     const image = project.cover ? `images/blog/${project.cover}` : 'images/placeholder.webp';
     return {
-        ...(image === latest.image ? latest : {}),
-        ...project, image, category: 'Project', date: latest.date, dateSort: latest.dateSort,
+        ...(image === sources[0].image ? sources[0] : {}),
+        ...project, image, category: 'Project', date, dateSort,
         contentFile: `blog/projects/${project.slug}.html`
     };
 }).sort((a, b) => b.dateSort - a.dateSort);

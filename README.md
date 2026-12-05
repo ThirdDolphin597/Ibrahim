@@ -107,7 +107,9 @@ its metadata to `static/js/blogPosts.js` with a unique ID and the matching
 `contentFile`. Image paths in metadata are relative to `static`.
 `/blog` shows one article per project. Edit the consolidated articles in
 `static/blog/projects/<slug>.html`; sections run oldest to newest, with a
-single date in the article header. `blogProjects` holds each article's slug,
+single date in the article header. Project dates and feed order use the earliest
+dated source entry, or `startMonth` (`YYYY-MM`) when a recap documents an earlier
+start but not the exact day. `blogProjects` holds each article's slug,
 title, cover and source post IDs. The complete originals, including mixed
 introductions and reflections, remain at `/blog?view=all` and `/blog-post?id=<id>`.
 ## Importing blog images in VS Code
