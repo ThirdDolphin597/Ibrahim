@@ -188,7 +188,7 @@ blogPosts.sort((a, b) => b.dateSort - a.dateSort);
 // Each slug names one editable HTML article in static/blog/projects.
 const blogProjects = [
     { slug: 'compact-carabiner', title: 'Carabiner', posts: [17, 18], cover: 'carabiner-metal-prototype-in-vise.webp', description: 'Prototyping a carbide-tipped carabiner and figuring out which cuts the waterjet could make.' },
-    { slug: 'ski-bike', title: 'Ski Bike', posts: [17], date: 'Dec 10, 2026', dateSort: new Date('2026-12-10'), cover: 'weekly-ski-bike-frame.webp', imageFit: 'contain', imageBackground: '#ffffff', imagePosition: '50% 50%', description: 'Designing a bike that rides on skis, from the frame geometry to the shocks and sensors.' },
+    { slug: 'ski-bike', title: 'Ski Bike', posts: [17], cover: 'weekly-ski-bike-render.webp', date: 'Dec 10, 2026', dateSort: new Date('2026-12-10'), imageFit: 'contain', imageBackground: '#ffffff', imagePosition: '50% 50%', description: 'Designing a bike that rides on skis, from the frame geometry to the shocks and sensors.' },
     { slug: 'sunk-rov', unlisted: true, title: 'Sunk Robotics ROV', posts: [16], cover: 'rov-cfd-workstation.webp', description: 'Exploring how water flows around the ROV and working on its acrylic window and camera mount.' },
     { slug: 'aluminum-rings', title: 'Aluminum Rings', posts: [14, 15], cover: 'aluminum-ring-first-prototype.webp', description: 'Learning to use the lathe by turning two practice rings from aluminum.' },
     { slug: 'turners-cube', title: "Machining a Turner's Cube", posts: [15], cover: 'turners-cube-finished-in-vise.webp', description: 'Taking a shop drawing to the hybrid mill and programming the circular cuts for a Turner’s cube.' },

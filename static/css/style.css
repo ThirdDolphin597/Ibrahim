@@ -1105,6 +1105,10 @@ img[src$="/lightbox-led-connector-test.webp"] {
     object-fit: contain;
 }
 
+.blog-image--contain[src$="/weekly-ski-bike-render.webp"] {
+    padding: 0;
+}
+
 .blog-card-featured {
     display: grid;
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
