@@ -1,18 +1,43 @@
 <section>
-<p>Asiya, Jayden Wu, and I are turning the ski bike into our science fair project. The ski bike is a larger mechanical challenge because it has to combine the familiar shape and riding position of a bicycle with skis designed to travel over snow.</p>
-<figure class="blog-post-figure-placeholder">
-    <div class="blog-post-img-placeholder"></div>
-    <figcaption class="blog-post-caption"><em>Ski bike frame and project concept</em></figcaption>
-</figure>
+    <figure class="blog-project-figure">
+        <img src="/static/images/blog/ski-bike-inspiration.webp"
+            alt="Rider carving through snow on a ski bike with red skis"
+            class="blog-post-img blog-post-img--contained" decoding="async">
+        <figcaption class="blog-post-caption"><em>Inspiration for the ski bike project.</em></figcaption>
+    </figure>
 
-<p>The ski bike will start with a bicycle frame purchased from an online marketplace. I need to get the frame before I can design the rest of the bike because I have to measure the geometry, spacing, and mounting points from the real part rather than guessing from a general bicycle model. Once I have the frame, I will be able to build the rest of the design around its actual dimensions and create mounting parts that fit it accurately.</p>
+    <p>I am currently in the process of converting my YT Dirt Love into a ski bike capable of riding on snow.</p>
 
-<p>The goal is to keep the frame as a normal bicycle frame and make the finished bike ride like a normal bike. The handlebars, pedals, seat, and existing frame layout will stay at the center of the design, while skis will replace the need for wheels on snow. I am keeping the project focused on this basic bike layout instead of adding complicated steering or control systems, so the result should feel recognizable and remain straightforward to operate.</p>
+    <img src="/static/images/blog/ski-bike-yt-dirt-love-reference.webp" alt="Black YT Dirt Love bicycle on a dirt trail"
+        class="blog-post-img blog-post-img--contained" loading="lazy" decoding="async">
 
-<figure class="blog-post-figure-placeholder">
-    <div class="blog-post-img-placeholder"></div>
-    <figcaption class="blog-post-caption"><em>Custom front and rear shock concept</em></figcaption>
-</figure>
+    <p>The idea is pretty simple: take the wheels off and replace them with skis. However, it isn't that simple. I have
+        to create some sort of mounting system to be able to connect the thru-axles from the bike to the mounting holes
+        on skis. </p>
 
-<p>I am building custom front and rear shocks for the ski bike so the suspension can be designed around the actual frame and weight distribution. The shock mounting geometry and travel are important parts of the science fair project because they will help determine how the bike responds to bumps and different snow conditions. I may also add sensors to measure how the shocks move in different environments, giving us data that can be compared across rides instead of relying only on observation.</p>
+
+    <img src="/static/images/blog/weekly-ski-bike-frame.webp"
+        alt="Bicycle frame and rear wheel mounted on a work stand for the ski bike project"
+        class="blog-post-img blog-post-img--contained" loading="lazy" decoding="async">
+
+    <p>My first order of business was to create a CAD model of the bike frame to accurately design the mounting system
+        for the skis. I started creating the bike frame myself, but I quickly realized that it would be easier to have
+        an AI model create it for me.</p>
+
+    <img src="/static/images/blog/weekly-ski-bike-cad.webp"
+        alt="YT Dirt Love bicycle model open in Fusion 360 with its component browser"
+        class="blog-post-img blog-post-img--contained" loading="lazy" decoding="async">
+    <p>I did some research and I got Fusion 360 MCP linked to Claude which was pretty simple. I gave Claude some
+        references and dimension sheets and waited for a result. The first 2 results weren't fully accurate, but I was
+        able to fine-tune it till it was as good as I wanted. However, right after generating the final model, I reached
+        my
+        token limit. I then went about connecting Fusion to Ollama so that I would have unlimited usage. I ran Qwen
+        3.8, but it was too slow, and I didn't end up using it with Fusion.</p>
+    <img src="/static/images/blog/weekly-ski-bike-render.webp"
+        alt="Side render of the YT Dirt Love bicycle used as a ski bike design reference"
+        class="blog-post-img blog-post-img--contained" loading="lazy" decoding="async">
+</section>
+<section>
+    <p>Now that I have the frame, I'll add in some skis and begin designing the mounting system, which would be pretty
+        similar to a pillow block. </p>
 </section>

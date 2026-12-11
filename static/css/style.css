@@ -1663,6 +1663,17 @@ body[data-theme="dark"] .blog-post-caption {
     border-radius: 8px;
 }
 
+.blog-post-img-container--rings > figure {
+    width: calc(50% - 5px);
+    min-width: 0;
+    margin: 0;
+}
+
+.blog-post-img-container--rings > figure img {
+    width: 100%;
+    display: block;
+}
+
 .carabiner-cad-pair {
     display: grid;
     grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.30fr);
@@ -1674,6 +1685,48 @@ body[data-theme="dark"] .blog-post-caption {
     height: 100%;
     object-fit: contain;
     border-radius: 8px;
+}
+
+.blog-project-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: min(100%, 760px);
+    margin: 20px auto;
+    align-items: start;
+}
+
+.blog-project-gallery img {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.blog-project-gallery figure,
+.blog-project-figure {
+    margin: 0;
+}
+
+.blog-project-gallery .blog-post-caption,
+.blog-project-figure .blog-post-caption {
+    margin-bottom: 4px;
+}
+
+.blog-project-figure {
+    width: min(100%, 760px);
+    margin: 20px auto;
+}
+
+.blog-project-figure .blog-post-caption {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+    .blog-project-gallery {
+        grid-template-columns: 1fr;
+    }
 }
 
 .blog-post-img-centered {
