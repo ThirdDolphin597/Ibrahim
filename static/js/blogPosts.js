@@ -1,5 +1,15 @@
 const blogPosts = [
     {
+        id: 19,
+        category: "Blog",
+        date: "Dec 17, 2026",
+        dateSort: new Date("2026-12-17"),
+        title: "A Camera Stand Tube and a Shop Tool Holder",
+        description: "Turning a tube for my camera stand and making a holder for the shop's lathe tools.",
+        image: "images/blog/camera-stand-tube-lathe-cutting.webp",
+        contentFile: "blog/post-19.html"
+    },
+    {
         id: 18,
         category: "Project",
         date: "Dec 4, 2026",
