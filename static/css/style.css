@@ -1713,6 +1713,16 @@ body[data-theme="dark"] .blog-post-caption {
     margin: 0;
 }
 
+.blog-project-gallery__wide {
+    grid-column: 1 / -1;
+}
+
+.blog-project-gallery__portrait-centered {
+    grid-column: 1 / -1;
+    width: min(100%, 380px);
+    justify-self: center;
+}
+
 .blog-project-gallery .blog-post-caption,
 .blog-project-figure .blog-post-caption {
     margin-bottom: 4px;
